@@ -1,0 +1,49 @@
+{
+  "Files": [
+    {
+      "Id": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\ResoluteAutoWorks.bundle.scp.css",
+      "PackagePath": "staticwebassets\\ResoluteAutoWorks.z6xd9ytk4z.bundle.scp.css"
+    },
+    {
+      "Id": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\app.css",
+      "PackagePath": "staticwebassets\\app.css"
+    },
+    {
+      "Id": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\2\\1bee94b3808f408a8147f87f1cd15487.JPG",
+      "PackagePath": "staticwebassets\\uploads\\vehicles\\2\\1bee94b3808f408a8147f87f1cd15487.JPG"
+    },
+    {
+      "Id": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\3\\09b238fee03d4b90b71626dc1d5b8b15.jpg",
+      "PackagePath": "staticwebassets\\uploads\\vehicles\\3\\09b238fee03d4b90b71626dc1d5b8b15.jpg"
+    },
+    {
+      "Id": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\5\\1f5ab960082340be8cf32c33db221fba.jpg",
+      "PackagePath": "staticwebassets\\uploads\\vehicles\\5\\1f5ab960082340be8cf32c33db221fba.jpg"
+    },
+    {
+      "Id": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\5\\3bce6e6cd2944ca4b9bffa3c60f7a4aa.jpg",
+      "PackagePath": "staticwebassets\\uploads\\vehicles\\5\\3bce6e6cd2944ca4b9bffa3c60f7a4aa.jpg"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.ResoluteAutoWorks.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.ResoluteAutoWorks.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.ResoluteAutoWorks.props",
+      "PackagePath": "build\\ResoluteAutoWorks.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.ResoluteAutoWorks.props",
+      "PackagePath": "buildMultiTargeting\\ResoluteAutoWorks.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.ResoluteAutoWorks.props",
+      "PackagePath": "buildTransitive\\ResoluteAutoWorks.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

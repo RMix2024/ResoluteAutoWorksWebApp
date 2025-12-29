@@ -1,0 +1,94 @@
+﻿@page "/admin/vehicles"
+
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+
+@attribute [Authorize(Roles = "Admin")]
+
+@inject ResoluteAutoWorks.Data.AppDbContext Db
+
+<h3>Vehicles</h3>
+
+<p>
+    <a class="btn btn-primary" href="/admin/vehicles/new">Add Vehicle</a>
+</p>
+
+@if (vehicles == null)
+    {
+    <p>Loading...</p>
+    }
+else if (vehicles.Count == 0)
+    {
+    <p>No vehicles found.</p>
+    }
+else
+    {
+    <table class="table">
+        <thead>
+            <tr>
+                <th style="width: 120px;">Photo</th>
+                <th>VIN</th>
+                <th>Year</th>
+                <th>Make</th>
+                <th>Model</th>
+                <th>Trim</th>
+                <th>Mileage</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var v in vehicles)
+                {
+                <tr>
+                    <td style="width: 120px;">
+                        @{
+                            // Pick a thumbnail photo (lowest SortOrder first, then earliest upload)
+                            var firstPhoto = v.Photos
+                            .OrderBy(p => p.SortOrder)
+                            .ThenBy(p => p.UploadedUtc)
+                            .FirstOrDefault();
+                        }
+
+                        @if (firstPhoto != null)
+                            {
+                            <img src="/@firstPhoto.RelativePath"
+                                 style="width: 110px; height: 70px; object-fit: cover; border-radius: 6px;" />
+                            }
+                        else
+                            {
+                            <span class="text-muted">No photo</span>
+                            }
+                    </td>
+
+                    <td>@v.Vin</td>
+                    <td>@v.Year</td>
+                    <td>@v.Make</td>
+                    <td>@v.Model</td>
+                    <td>@v.Trim</td>
+                    <td>@v.Mileage</td>
+
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary"
+                           href="/admin/vehicles/@v.VehicleId/edit">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+                }
+        </tbody>
+    </table>
+    }
+
+@code {
+    // Loaded vehicle list (includes Photos navigation property)
+    private List<ResoluteAutoWorks.Models.Vehicle>? vehicles;
+
+    protected override async Task OnInitializedAsync()
+        {
+        // Load all vehicles + photos up front, newest first
+        vehicles = await Db.Vehicles
+            .Include(v => v.Photos)
+            .OrderByDescending(v => v.CreatedUtc)
+            .ToListAsync();
+        }
+}

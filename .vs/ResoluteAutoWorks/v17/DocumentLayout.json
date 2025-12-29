@@ -1,0 +1,151 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|e:\\coding directory\\c_sharp\\resoluteautoworks\\resoluteautoworks\\models\\partphoto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|solutionrelative:models\\partphoto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|e:\\coding directory\\c_sharp\\resoluteautoworks\\resoluteautoworks\\models\\part.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|solutionrelative:models\\part.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|e:\\coding directory\\c_sharp\\resoluteautoworks\\resoluteautoworks\\components\\pages\\admin\\partcreate.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|solutionrelative:components\\pages\\admin\\partcreate.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|e:\\coding directory\\c_sharp\\resoluteautoworks\\resoluteautoworks\\components\\pages\\admin\\vehiclecreate.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|solutionrelative:components\\pages\\admin\\vehiclecreate.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|e:\\coding directory\\c_sharp\\resoluteautoworks\\resoluteautoworks\\components\\pages\\admin\\partedit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|solutionrelative:components\\pages\\admin\\partedit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|e:\\coding directory\\c_sharp\\resoluteautoworks\\resoluteautoworks\\components\\pages\\admin\\part.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|solutionrelative:components\\pages\\admin\\part.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|e:\\coding directory\\c_sharp\\resoluteautoworks\\resoluteautoworks\\components\\pages\\admin\\vehicles.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|solutionrelative:components\\pages\\admin\\vehicles.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|e:\\coding directory\\c_sharp\\resoluteautoworks\\resoluteautoworks\\migrations\\appdb\\20251226012743_addpartphotos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21093347-1975-40A2-B48F-0C34E37B33C2}|ResoluteAutoWorks.csproj|solutionrelative:migrations\\appdb\\20251226012743_addpartphotos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "VehicleCreate.razor",
+              "DocumentMoniker": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Components\\Pages\\Admin\\VehicleCreate.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Admin\\VehicleCreate.razor",
+              "ToolTip": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Components\\Pages\\Admin\\VehicleCreate.razor",
+              "RelativeToolTip": "Components\\Pages\\Admin\\VehicleCreate.razor",
+              "ViewState": "AgIAAEsBAAAAAAAAAAAiwIIBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T01:30:57.396Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "20251226012743_AddPartPhotos.cs",
+              "DocumentMoniker": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Migrations\\AppDb\\20251226012743_AddPartPhotos.cs",
+              "RelativeDocumentMoniker": "Migrations\\AppDb\\20251226012743_AddPartPhotos.cs",
+              "ToolTip": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Migrations\\AppDb\\20251226012743_AddPartPhotos.cs",
+              "RelativeToolTip": "Migrations\\AppDb\\20251226012743_AddPartPhotos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T01:27:44.07Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PartEdit.razor",
+              "DocumentMoniker": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Components\\Pages\\Admin\\PartEdit.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Admin\\PartEdit.razor",
+              "ToolTip": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Components\\Pages\\Admin\\PartEdit.razor",
+              "RelativeToolTip": "Components\\Pages\\Admin\\PartEdit.razor",
+              "ViewState": "AgIAAKABAAAAAAAAAAAswMkBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T01:20:57.619Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PartCreate.razor",
+              "DocumentMoniker": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Components\\Pages\\Admin\\PartCreate.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Admin\\PartCreate.razor",
+              "ToolTip": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Components\\Pages\\Admin\\PartCreate.razor",
+              "RelativeToolTip": "Components\\Pages\\Admin\\PartCreate.razor",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAAEgAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T01:20:42.646Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PartPhoto.cs",
+              "DocumentMoniker": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Models\\PartPhoto.cs",
+              "RelativeDocumentMoniker": "Models\\PartPhoto.cs",
+              "ToolTip": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Models\\PartPhoto.cs",
+              "RelativeToolTip": "Models\\PartPhoto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T23:02:41.301Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Vehicles.razor",
+              "DocumentMoniker": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Components\\Pages\\Admin\\Vehicles.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Admin\\Vehicles.razor",
+              "ToolTip": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Components\\Pages\\Admin\\Vehicles.razor",
+              "RelativeToolTip": "Components\\Pages\\Admin\\Vehicles.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T23:00:11.141Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Part.razor",
+              "DocumentMoniker": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Components\\Pages\\Admin\\Part.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Admin\\Part.razor",
+              "ToolTip": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Components\\Pages\\Admin\\Part.razor",
+              "RelativeToolTip": "Components\\Pages\\Admin\\Part.razor",
+              "ViewState": "AgIAADIAAAAAAAAAAAAswFsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T22:54:17.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Part.cs",
+              "DocumentMoniker": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Models\\Part.cs",
+              "RelativeDocumentMoniker": "Models\\Part.cs",
+              "ToolTip": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\Models\\Part.cs",
+              "RelativeToolTip": "Models\\Part.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAUwC8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T22:52:35.779Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

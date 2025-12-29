@@ -1,0 +1,386 @@
+﻿@page "/admin/vehicles/new"
+@using Microsoft.AspNetCore.Authorization
+
+@* Only allow users in the Admin role to access this page *@
+@attribute [Authorize(Roles = "Admin")]
+
+@* Blazor Server interactive rendering for this page *@
+@rendermode InteractiveServer
+
+@* Inject EF Core DbContext for database access *@
+@inject ResoluteAutoWorks.Data.AppDbContext Db
+
+@* Inject NavigationManager for redirecting after save *@
+@inject NavigationManager Nav
+
+<h3>Add Vehicle</h3>
+
+@* EditForm binds to an EditContext so we can manually validate and submit *@
+<EditForm EditContext="@editContext" OnSubmit="HandleSubmit" FormName="VehicleCreateForm">
+    @* Enables DataAnnotations-based validation on the model *@
+    <DataAnnotationsValidator />
+
+    @* Shows a summary list of validation errors *@
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label class="form-label">VIN</label>
+        @* VIN text input bound to vehicle.Vin *@
+        <InputText class="form-control" @bind-Value="vehicle.Vin" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Year</label>
+        @* Numeric input for vehicle.Year *@
+        <InputNumber class="form-control" @bind-Value="vehicle.Year" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Make</label>
+
+        @* Make dropdown: uses selectedMake for UI state, and updates vehicle.Make in code *@
+        <select class="form-select" value="@selectedMake" @onchange="OnMakeChanged">
+            <option value="">Select Make</option>
+
+            @* Existing makes pulled from the DB *@
+            @foreach (var m in makeOptions)
+                {
+                <option value="@m">@m</option>
+                }
+
+            @* Special sentinel value for custom entry *@
+            <option value="__other__">Other</option>
+        </select>
+
+        @* If "Other" is selected, show a textbox to allow entering a new Make *@
+        @if (useCustomMake)
+            {
+            <InputText class="form-control mt-2" @bind-Value="vehicle.Make" placeholder="Enter new make" />
+            }
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Model</label>
+
+        @* Model dropdown is disabled until a valid make is selected (and not using custom make) *@
+        <select class="form-select" value="@selectedModel" @onchange="OnModelChanged" disabled="@(!CanPickModel)">
+            <option value="">Select Model</option>
+
+            @* Models pulled from DB based on selectedMake *@
+            @foreach (var m in modelOptions)
+                {
+                <option value="@m">@m</option>
+                }
+
+            <option value="__other__">Other</option>
+        </select>
+
+        @* If "Other" is selected, show a textbox to allow entering a new Model *@
+        @if (useCustomModel)
+            {
+            <InputText class="form-control mt-2" @bind-Value="vehicle.Model" placeholder="Enter new model" />
+            }
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Trim</label>
+
+        @* Trim dropdown is disabled until a valid make+model is selected (and not using custom values) *@
+        <select class="form-select" value="@selectedTrim" @onchange="OnTrimChanged" disabled="@(!CanPickTrim)">
+            <option value="">Select Trim</option>
+
+            @* Trims pulled from DB based on selectedMake + selectedModel *@
+            @foreach (var t in trimOptions)
+                {
+                <option value="@t">@t</option>
+                }
+
+            <option value="__other__">Other</option>
+        </select>
+
+        @* If "Other" is selected, show a textbox to allow entering a new Trim *@
+        @if (useCustomTrim)
+            {
+            <InputText class="form-control mt-2" @bind-Value="vehicle.Trim" placeholder="Enter new trim" />
+            }
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Mileage</label>
+        @* Numeric input for vehicle.Mileage *@
+        <InputNumber class="form-control" @bind-Value="vehicle.Mileage" />
+    </div>
+
+    <div class="form-check mb-3">
+        @* Checkbox bound to vehicle.IsForSale *@
+        <InputCheckbox class="form-check-input" @bind-Value="vehicle.IsForSale" />
+        <label class="form-check-label">List for sale</label>
+    </div>
+
+    @* AskingPrice only shows if the vehicle is marked For Sale *@
+    @if (vehicle.IsForSale)
+        {
+        <div class="mb-3">
+            <label class="form-label">Asking Price</label>
+            <InputNumber class="form-control" @bind-Value="vehicle.AskingPrice" />
+        </div>
+        }
+
+    <div class="mb-3">
+        <label class="form-label">Notes</label>
+        @* Multi-line notes input *@
+        <InputTextArea class="form-control" @bind-Value="vehicle.Notes" />
+    </div>
+
+    @* Debug output to verify VIN binding is working (remove for production) *@
+    <p>DEBUG VIN: '@vehicle.Vin'</p>
+
+    @* Disable Save while saving to prevent double-submit *@
+    <button class="btn btn-success" type="submit" disabled="@isSaving">Save</button>
+
+    @* Cancel just navigates back to the list *@
+    <a class="btn btn-secondary ms-2" href="/admin/vehicles">Cancel</a>
+</EditForm>
+
+@code {
+    // The Vehicle entity being created/edited by the form
+    private ResoluteAutoWorks.Models.Vehicle vehicle = new();
+
+    // EditContext is used for manual validation and controlling the form state
+    private EditContext? editContext;
+
+    // Used to prevent double-saves and to disable the submit button
+    private bool isSaving = false;
+
+    // Holds a user-visible error message if something fails
+    private string? error;
+
+    // Make/Model/Trim dropdown state (options pulled from DB)
+    private List<string> makeOptions = new();
+    private List<string> modelOptions = new();
+    private List<string> trimOptions = new();
+
+    // The currently-selected dropdown values (separate from the Vehicle fields)
+    private string selectedMake = "";
+    private string selectedModel = "";
+    private string selectedTrim = "";
+
+    // Flags that indicate whether the user chose "Other" and is typing a custom value
+    private bool useCustomMake = false;
+    private bool useCustomModel = false;
+    private bool useCustomTrim = false;
+
+    // Model can only be selected if the make is a real selection (not blank, not Other, and not using custom)
+    private bool CanPickModel =>
+        !useCustomMake &&
+        !string.IsNullOrWhiteSpace(selectedMake) &&
+        selectedMake != "__other__";
+
+    // Trim can only be selected if make+model are real selections and not custom
+    private bool CanPickTrim =>
+        !useCustomMake &&
+        !useCustomModel &&
+        !string.IsNullOrWhiteSpace(selectedMake) && selectedMake != "__other__" &&
+        !string.IsNullOrWhiteSpace(selectedModel) && selectedModel != "__other__";
+
+    protected override void OnInitialized()
+        {
+        // Create the edit context for the Vehicle model
+        editContext = new EditContext(vehicle);
+
+        // Fire-and-forget load of Make options on initialization
+        _ = LoadMakeOptionsAsync();
+        }
+
+    private async Task LoadMakeOptionsAsync()
+        {
+        try
+            {
+            // Pull distinct non-empty makes from the Vehicles table
+            makeOptions = await Db.Vehicles
+                .Where(v => v.Make != null && v.Make != "")
+                .Select(v => v.Make!)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToListAsync();
+
+            // Clear dependent dropdowns until the user picks a make
+            modelOptions = new();
+            trimOptions = new();
+            }
+        catch (Exception ex)
+            {
+            // Store error so the UI could show it (currently not rendered anywhere)
+            error = ex.Message;
+            }
+        }
+
+    private async Task OnMakeChanged(ChangeEventArgs e)
+        {
+        // Read the selected value from the dropdown event
+        var value = e.Value?.ToString() ?? "";
+
+        // If user chose Other, switch to custom input mode
+        if (value == "__other__")
+            {
+            selectedMake = "__other__";
+            useCustomMake = true;
+
+            // Clear vehicle.Make so the textbox is the source of truth
+            vehicle.Make = "";
+            }
+        else
+            {
+            // Normal selection: store and write to the entity
+            selectedMake = value;
+            useCustomMake = false;
+            vehicle.Make = value;
+            }
+
+        // Reset dependent fields any time Make changes
+        selectedModel = "";
+        selectedTrim = "";
+        useCustomModel = false;
+        useCustomTrim = false;
+
+        // Clear entity fields too
+        vehicle.Model = "";
+        vehicle.Trim = "";
+
+        // Clear dropdown lists until reloaded
+        modelOptions = new();
+        trimOptions = new();
+
+        // If we have a real make selected, load Models for that make
+        if (!useCustomMake && !string.IsNullOrWhiteSpace(selectedMake))
+            {
+            modelOptions = await Db.Vehicles
+                .Where(v => v.Make == selectedMake && v.Model != null && v.Model != "")
+                .Select(v => v.Model!)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToListAsync();
+            }
+        }
+
+    private async Task OnModelChanged(ChangeEventArgs e)
+        {
+        var value = e.Value?.ToString() ?? "";
+
+        // If user chose Other, switch to custom input mode
+        if (value == "__other__")
+            {
+            selectedModel = "__other__";
+            useCustomModel = true;
+            vehicle.Model = "";
+            }
+        else
+            {
+            // Normal selection writes to the entity
+            selectedModel = value;
+            useCustomModel = false;
+            vehicle.Model = value;
+            }
+
+        // Reset Trim any time Model changes
+        selectedTrim = "";
+        useCustomTrim = false;
+        vehicle.Trim = "";
+
+        // Clear trim options until we load them
+        trimOptions = new();
+
+        // If make+model are real selections, load Trims for that combo
+        if (!useCustomMake && !useCustomModel &&
+            !string.IsNullOrWhiteSpace(selectedMake) &&
+            !string.IsNullOrWhiteSpace(selectedModel) &&
+            selectedMake != "__other__" &&
+            selectedModel != "__other__")
+            {
+            trimOptions = await Db.Vehicles
+                .Where(v => v.Make == selectedMake && v.Model == selectedModel && v.Trim != null && v.Trim != "")
+                .Select(v => v.Trim!)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToListAsync();
+            }
+        }
+
+    private void OnTrimChanged(ChangeEventArgs e)
+        {
+        var value = e.Value?.ToString() ?? "";
+
+        // If user chose Other, switch to custom input mode
+        if (value == "__other__")
+            {
+            selectedTrim = "__other__";
+            useCustomTrim = true;
+            vehicle.Trim = "";
+            }
+        else
+            {
+            // Normal selection writes to the entity
+            selectedTrim = value;
+            useCustomTrim = false;
+            vehicle.Trim = value;
+            }
+        }
+
+    private async Task HandleSubmit()
+        {
+        // Safety: EditContext should always exist, but guard anyway
+        if (editContext == null) return;
+
+        // Clear any previous error before validating/saving
+        error = null;
+
+        // Validate using DataAnnotations on the Vehicle model
+        var isValid = editContext.Validate();
+        if (!isValid)
+            {
+            // ValidationSummary will display the errors
+            return;
+            }
+
+        // Persist to DB
+        await SaveAsync();
+        }
+
+    private async Task SaveAsync()
+        {
+        // Prevent double-submit if user clicks multiple times
+        if (isSaving) return;
+        isSaving = true;
+
+        try
+            {
+            // Normalize string fields before saving
+            vehicle.Vin = (vehicle.Vin ?? string.Empty).Trim();
+            vehicle.Make = vehicle.Make?.Trim();
+            vehicle.Model = vehicle.Model?.Trim();
+            vehicle.Trim = vehicle.Trim?.Trim();
+            vehicle.Notes = vehicle.Notes?.Trim();
+
+            // Set system-managed fields
+            vehicle.CreatedUtc = DateTime.UtcNow;
+            vehicle.IsActive = true;
+
+            // Insert and commit
+            Db.Vehicles.Add(vehicle);
+            await Db.SaveChangesAsync();
+
+            // After saving, navigate to edit page for the new vehicle
+            Nav.NavigateTo($"/admin/vehicles/{vehicle.VehicleId}/edit");
+            }
+        catch (Exception ex)
+            {
+            // Store error for display (currently not shown in UI)
+            error = ex.Message;
+            }
+        finally
+            {
+            // Always reset saving flag
+            isSaving = false;
+            }
+        }
+}

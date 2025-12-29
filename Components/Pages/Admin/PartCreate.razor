@@ -1,0 +1,171 @@
+﻿@page "/admin/parts/new"
+
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+
+@attribute [Authorize(Roles = "Admin")]
+@rendermode InteractiveServer
+
+
+@inject ResoluteAutoWorks.Data.AppDbContext Db
+@inject NavigationManager Nav
+
+<h3>Add Part</h3>
+
+<EditForm EditContext="@editContext" OnSubmit="HandleSubmit" FormName="PartCreateForm">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    @if (!string.IsNullOrWhiteSpace(error))
+        {
+        <div class="alert alert-danger">@error</div>
+        }
+
+    <div class="mb-3">
+        <label class="form-label">Name</label>
+        <InputText class="form-control" @bind-Value="part.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <InputTextArea class="form-control" @bind-Value="part.Description" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Category</label>
+        <InputText class="form-control" @bind-Value="part.Category" />
+    </div>
+
+    <hr />
+    <h5>Fitment (optional)</h5>
+
+    <div class="row g-2">
+        <div class="col-md-3">
+            <label class="form-label">Fit Year Start</label>
+            <InputNumber class="form-control" @bind-Value="part.FitYearStart" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Fit Year End</label>
+            <InputNumber class="form-control" @bind-Value="part.FitYearEnd" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Fit Make</label>
+            <InputText class="form-control" @bind-Value="part.FitMake" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Fit Model</label>
+            <InputText class="form-control" @bind-Value="part.FitModel" />
+        </div>
+    </div>
+
+    <hr />
+    <h5>Selling / Inventory</h5>
+
+    <div class="row g-2">
+        <div class="col-md-3">
+            <label class="form-label">Price</label>
+            <InputNumber class="form-control" @bind-Value="part.Price" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Quantity</label>
+            <InputNumber class="form-control" @bind-Value="part.Quantity" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">SKU</label>
+            <InputText class="form-control" @bind-Value="part.Sku" />
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end">
+            <div class="form-check">
+                <InputCheckbox class="form-check-input" @bind-Value="part.IsUsed" />
+                <label class="form-check-label">Used</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-check mt-3">
+        <InputCheckbox class="form-check-input" @bind-Value="part.IsActive" />
+        <label class="form-check-label">Active</label>
+    </div>
+
+    <div class="mt-4">
+        <p class="text-muted">DEBUG Name: '@part.Name'</p>
+
+        <button class="btn btn-success" type="submit" disabled="@isSaving">Save</button>
+        <a class="btn btn-secondary ms-2" href="/admin/parts">Cancel</a>
+    </div>
+</EditForm>
+
+@code {
+    private ResoluteAutoWorks.Models.Part part = new();
+    private EditContext? editContext;
+
+    private bool isSaving = false;
+    private string? error;
+
+    protected override void OnInitialized()
+        {
+        editContext = new EditContext(part);
+        }
+
+    private async Task HandleSubmit()
+        {
+        if (editContext == null) return;
+
+        error = null;
+
+        if (!editContext.Validate())
+            {
+            return;
+            }
+
+        await SaveAsync();
+        }
+
+    private async Task SaveAsync()
+        {
+        if (isSaving) return;
+        isSaving = true;
+
+        try
+            {
+            // Normalize strings
+            part.Name = (part.Name ?? string.Empty).Trim();
+            part.Description = part.Description?.Trim();
+            part.Category = (part.Category ?? "General").Trim();
+            part.FitMake = part.FitMake?.Trim();
+            part.FitModel = part.FitModel?.Trim();
+            part.Sku = part.Sku?.Trim();
+
+            // Sanity check: swap fit years if reversed
+            if (part.FitYearStart.HasValue && part.FitYearEnd.HasValue &&
+                part.FitYearStart.Value > part.FitYearEnd.Value)
+                {
+                var tmp = part.FitYearStart;
+                part.FitYearStart = part.FitYearEnd;
+                part.FitYearEnd = tmp;
+                }
+
+            part.CreatedUtc = DateTime.UtcNow;
+
+            Db.Parts.Add(part);
+            await Db.SaveChangesAsync();
+
+            // Redirect to edit page to add photos
+            Nav.NavigateTo($"/admin/parts/{part.PartId}/edit");
+            }
+        catch (Exception ex)
+            {
+            error = ex.Message;
+            }
+        finally
+            {
+            isSaving = false;
+            }
+        }
+}

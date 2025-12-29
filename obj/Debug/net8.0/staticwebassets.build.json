@@ -1,0 +1,743 @@
+{
+  "Version": 1,
+  "Hash": "3kG0yRtD1RU90eL9YbwfsnSZKoDgfxygzf/kmi5apr8=",
+  "Source": "ResoluteAutoWorks",
+  "BasePath": "_content/ResoluteAutoWorks",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "ResoluteAutoWorks\\wwwroot",
+      "Source": "ResoluteAutoWorks",
+      "ContentRoot": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\",
+      "BasePath": "_content/ResoluteAutoWorks",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\obj\\Debug\\net8.0\\scopedcss\\bundle\\ResoluteAutoWorks.styles.css",
+      "SourceId": "ResoluteAutoWorks",
+      "SourceType": "Computed",
+      "ContentRoot": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\obj\\Debug\\net8.0\\scopedcss\\bundle\\",
+      "BasePath": "_content/ResoluteAutoWorks",
+      "RelativePath": "ResoluteAutoWorks#[.{fingerprint}]?.styles.css",
+      "AssetKind": "All",
+      "AssetMode": "CurrentProject",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "ScopedCss",
+      "AssetTraitValue": "ApplicationBundle",
+      "Fingerprint": "z6xd9ytk4z",
+      "Integrity": "tdXTWGUCQRSH+329YAXSyB1ih+YV+yO2iYFQLpWOQfc=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\obj\\Debug\\net8.0\\scopedcss\\bundle\\ResoluteAutoWorks.styles.css"
+    },
+    {
+      "Identity": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\ResoluteAutoWorks.bundle.scp.css",
+      "SourceId": "ResoluteAutoWorks",
+      "SourceType": "Computed",
+      "ContentRoot": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\",
+      "BasePath": "_content/ResoluteAutoWorks",
+      "RelativePath": "ResoluteAutoWorks#[.{fingerprint}]!.bundle.scp.css",
+      "AssetKind": "All",
+      "AssetMode": "Reference",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "ScopedCss",
+      "AssetTraitValue": "ProjectBundle",
+      "Fingerprint": "z6xd9ytk4z",
+      "Integrity": "tdXTWGUCQRSH+329YAXSyB1ih+YV+yO2iYFQLpWOQfc=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\ResoluteAutoWorks.bundle.scp.css"
+    },
+    {
+      "Identity": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\app.css",
+      "SourceId": "ResoluteAutoWorks",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\",
+      "BasePath": "_content/ResoluteAutoWorks",
+      "RelativePath": "app#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "9tsjre4pz5",
+      "Integrity": "Y3QRrYDjsQ+Bj4noKNSCcSRxgRtgAn0QL1o5m5BNepk=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\app.css"
+    },
+    {
+      "Identity": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\2\\1bee94b3808f408a8147f87f1cd15487.JPG",
+      "SourceId": "ResoluteAutoWorks",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\",
+      "BasePath": "_content/ResoluteAutoWorks",
+      "RelativePath": "uploads/vehicles/2/1bee94b3808f408a8147f87f1cd15487#[.{fingerprint}]?.JPG",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "iuv4yongm1",
+      "Integrity": "xlMt9SWKs/qz7+XWwiV3FelKdDHIUOTWGWje7AT1FTc=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\vehicles\\2\\1bee94b3808f408a8147f87f1cd15487.JPG"
+    },
+    {
+      "Identity": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\3\\09b238fee03d4b90b71626dc1d5b8b15.jpg",
+      "SourceId": "ResoluteAutoWorks",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\",
+      "BasePath": "_content/ResoluteAutoWorks",
+      "RelativePath": "uploads/vehicles/3/09b238fee03d4b90b71626dc1d5b8b15#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "uhtz04wrph",
+      "Integrity": "7i/s2WTVDCjIKKIHKBmWY+jFDYJpRhmbdVWnoalhY0s=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\vehicles\\3\\09b238fee03d4b90b71626dc1d5b8b15.jpg"
+    },
+    {
+      "Identity": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\5\\1f5ab960082340be8cf32c33db221fba.jpg",
+      "SourceId": "ResoluteAutoWorks",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\",
+      "BasePath": "_content/ResoluteAutoWorks",
+      "RelativePath": "uploads/vehicles/5/1f5ab960082340be8cf32c33db221fba#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "tbqr6ucvu2",
+      "Integrity": "CTyBSjCs7NwpeCOB6xrB9bwXU6N7m2rCWaQSgjdUyTY=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\vehicles\\5\\1f5ab960082340be8cf32c33db221fba.jpg"
+    },
+    {
+      "Identity": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\5\\3bce6e6cd2944ca4b9bffa3c60f7a4aa.jpg",
+      "SourceId": "ResoluteAutoWorks",
+      "SourceType": "Discovered",
+      "ContentRoot": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\",
+      "BasePath": "_content/ResoluteAutoWorks",
+      "RelativePath": "uploads/vehicles/5/3bce6e6cd2944ca4b9bffa3c60f7a4aa#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "dlslbhy9ft",
+      "Integrity": "/0w+CEE/KGf2nR5B5VHYinW5I2C3Krho5MgJUXIrolY=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\vehicles\\5\\3bce6e6cd2944ca4b9bffa3c60f7a4aa.jpg"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "app.9tsjre4pz5.css",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\app.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2154"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Y3QRrYDjsQ+Bj4noKNSCcSRxgRtgAn0QL1o5m5BNepk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 15 Dec 2025 06:21:15 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "9tsjre4pz5"
+        },
+        {
+          "Name": "label",
+          "Value": "app.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Y3QRrYDjsQ+Bj4noKNSCcSRxgRtgAn0QL1o5m5BNepk="
+        }
+      ]
+    },
+    {
+      "Route": "app.css",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\app.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2154"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Y3QRrYDjsQ+Bj4noKNSCcSRxgRtgAn0QL1o5m5BNepk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 15 Dec 2025 06:21:15 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Y3QRrYDjsQ+Bj4noKNSCcSRxgRtgAn0QL1o5m5BNepk="
+        }
+      ]
+    },
+    {
+      "Route": "ResoluteAutoWorks.bundle.scp.css",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\ResoluteAutoWorks.bundle.scp.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1011"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tdXTWGUCQRSH+329YAXSyB1ih+YV+yO2iYFQLpWOQfc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 04:54:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-tdXTWGUCQRSH+329YAXSyB1ih+YV+yO2iYFQLpWOQfc="
+        }
+      ]
+    },
+    {
+      "Route": "ResoluteAutoWorks.styles.css",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\obj\\Debug\\net8.0\\scopedcss\\bundle\\ResoluteAutoWorks.styles.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1011"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tdXTWGUCQRSH+329YAXSyB1ih+YV+yO2iYFQLpWOQfc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 04:54:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-tdXTWGUCQRSH+329YAXSyB1ih+YV+yO2iYFQLpWOQfc="
+        }
+      ]
+    },
+    {
+      "Route": "ResoluteAutoWorks.z6xd9ytk4z.bundle.scp.css",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\ResoluteAutoWorks.bundle.scp.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1011"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tdXTWGUCQRSH+329YAXSyB1ih+YV+yO2iYFQLpWOQfc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 04:54:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "z6xd9ytk4z"
+        },
+        {
+          "Name": "label",
+          "Value": "ResoluteAutoWorks.bundle.scp.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-tdXTWGUCQRSH+329YAXSyB1ih+YV+yO2iYFQLpWOQfc="
+        }
+      ]
+    },
+    {
+      "Route": "ResoluteAutoWorks.z6xd9ytk4z.styles.css",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\obj\\Debug\\net8.0\\scopedcss\\bundle\\ResoluteAutoWorks.styles.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1011"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tdXTWGUCQRSH+329YAXSyB1ih+YV+yO2iYFQLpWOQfc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 04:54:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "z6xd9ytk4z"
+        },
+        {
+          "Name": "label",
+          "Value": "ResoluteAutoWorks.styles.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-tdXTWGUCQRSH+329YAXSyB1ih+YV+yO2iYFQLpWOQfc="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/vehicles/2/1bee94b3808f408a8147f87f1cd15487.iuv4yongm1.JPG",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\2\\1bee94b3808f408a8147f87f1cd15487.JPG",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1511808"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"xlMt9SWKs/qz7+XWwiV3FelKdDHIUOTWGWje7AT1FTc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 06:38:50 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "iuv4yongm1"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/vehicles/2/1bee94b3808f408a8147f87f1cd15487.JPG"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-xlMt9SWKs/qz7+XWwiV3FelKdDHIUOTWGWje7AT1FTc="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/vehicles/2/1bee94b3808f408a8147f87f1cd15487.JPG",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\2\\1bee94b3808f408a8147f87f1cd15487.JPG",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1511808"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"xlMt9SWKs/qz7+XWwiV3FelKdDHIUOTWGWje7AT1FTc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 06:38:50 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-xlMt9SWKs/qz7+XWwiV3FelKdDHIUOTWGWje7AT1FTc="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/vehicles/3/09b238fee03d4b90b71626dc1d5b8b15.jpg",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\3\\09b238fee03d4b90b71626dc1d5b8b15.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "99414"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7i/s2WTVDCjIKKIHKBmWY+jFDYJpRhmbdVWnoalhY0s=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 06:55:02 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-7i/s2WTVDCjIKKIHKBmWY+jFDYJpRhmbdVWnoalhY0s="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/vehicles/3/09b238fee03d4b90b71626dc1d5b8b15.uhtz04wrph.jpg",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\3\\09b238fee03d4b90b71626dc1d5b8b15.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "99414"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7i/s2WTVDCjIKKIHKBmWY+jFDYJpRhmbdVWnoalhY0s=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 06:55:02 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "uhtz04wrph"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/vehicles/3/09b238fee03d4b90b71626dc1d5b8b15.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-7i/s2WTVDCjIKKIHKBmWY+jFDYJpRhmbdVWnoalhY0s="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/vehicles/5/1f5ab960082340be8cf32c33db221fba.jpg",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\5\\1f5ab960082340be8cf32c33db221fba.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "144345"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"CTyBSjCs7NwpeCOB6xrB9bwXU6N7m2rCWaQSgjdUyTY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 07:22:39 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-CTyBSjCs7NwpeCOB6xrB9bwXU6N7m2rCWaQSgjdUyTY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/vehicles/5/1f5ab960082340be8cf32c33db221fba.tbqr6ucvu2.jpg",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\5\\1f5ab960082340be8cf32c33db221fba.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "144345"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"CTyBSjCs7NwpeCOB6xrB9bwXU6N7m2rCWaQSgjdUyTY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 07:22:39 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "tbqr6ucvu2"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/vehicles/5/1f5ab960082340be8cf32c33db221fba.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-CTyBSjCs7NwpeCOB6xrB9bwXU6N7m2rCWaQSgjdUyTY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/vehicles/5/3bce6e6cd2944ca4b9bffa3c60f7a4aa.dlslbhy9ft.jpg",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\5\\3bce6e6cd2944ca4b9bffa3c60f7a4aa.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "122457"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"/0w+CEE/KGf2nR5B5VHYinW5I2C3Krho5MgJUXIrolY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 07:22:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "dlslbhy9ft"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/vehicles/5/3bce6e6cd2944ca4b9bffa3c60f7a4aa.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-/0w+CEE/KGf2nR5B5VHYinW5I2C3Krho5MgJUXIrolY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/vehicles/5/3bce6e6cd2944ca4b9bffa3c60f7a4aa.jpg",
+      "AssetFile": "E:\\Coding Directory\\C_Sharp\\ResoluteAutoWorks\\ResoluteAutoWorks\\wwwroot\\uploads\\vehicles\\5\\3bce6e6cd2944ca4b9bffa3c60f7a4aa.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "122457"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"/0w+CEE/KGf2nR5B5VHYinW5I2C3Krho5MgJUXIrolY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 25 Dec 2025 07:22:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-/0w+CEE/KGf2nR5B5VHYinW5I2C3Krho5MgJUXIrolY="
+        }
+      ]
+    }
+  ]
+}

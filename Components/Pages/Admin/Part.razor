@@ -1,0 +1,91 @@
+﻿@page "/admin/parts"
+
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+
+@attribute [Authorize(Roles = "Admin")]
+
+@inject ResoluteAutoWorks.Data.AppDbContext Db
+
+<h3>Parts</h3>
+
+<p>
+    <a class="btn btn-primary" href="/admin/parts/new">Add Part</a>
+</p>
+
+@if (partList == null)
+    {
+    <p>Loading...</p>
+    }
+else if (partList.Count == 0)
+    {
+    <p>No parts found.</p>
+    }
+else
+    {
+    <table class="table">
+        <thead>
+            <tr>
+                <th style="width: 120px;">Photo</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>SKU</th>
+                <th>Used</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in partList)
+                {
+                <tr>
+                    <td style="width: 120px;">
+                        @{
+                            var firstPhoto = (p.Photos ?? new List<ResoluteAutoWorks.Models.PartPhoto>())
+                            .OrderBy(x => x.SortOrder)
+                            .ThenBy(x => x.UploadedUtc)
+                            .FirstOrDefault();
+                        }
+
+                        @if (firstPhoto != null)
+                            {
+                            <img src="/@firstPhoto.RelativePath"
+                                 style="width: 110px; height: 70px; object-fit: cover; border-radius: 6px;" />
+                            }
+                        else
+                            {
+                            <span class="text-muted">No photo</span>
+                            }
+                    </td>
+
+                    <td>@p.Name</td>
+                    <td>@p.Category</td>
+                    <td>@p.Sku</td>
+                    <td>@(p.IsUsed ? "Yes" : "No")</td>
+                    <td>@p.Quantity</td>
+                    <td>@p.Price.ToString("C")</td>
+
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary"
+                           href="/admin/parts/@p.PartId/edit">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+                }
+        </tbody>
+    </table>
+    }
+
+@code {
+    private List<ResoluteAutoWorks.Models.Part>? partList;
+
+    protected override async Task OnInitializedAsync()
+        {
+        partList = await Db.Parts
+            .Include(x => x.Photos)
+            .OrderByDescending(x => x.CreatedUtc)
+            .ToListAsync();
+        }
+}

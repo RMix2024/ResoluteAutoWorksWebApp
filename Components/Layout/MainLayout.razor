@@ -1,0 +1,50 @@
+﻿@inherits LayoutComponentBase
+@using Microsoft.AspNetCore.Components.Authorization
+
+<div class="layout">
+
+    <header class="top-bar">
+        <nav class="nav">
+            <NavLink href="/" class="nav-link" Match="NavLinkMatch.All">
+                Home
+            </NavLink>
+
+            <AuthorizeView Roles="Admin">
+                <NavLink href="/admin/vehicles" class="nav-link">
+                    Vehicles
+                </NavLink>
+            </AuthorizeView>
+
+            <AuthorizeView Roles="Admin">
+                <NavLink href="/admin/parts" class="nav-link">
+                    Parts
+
+                </NavLink>
+            </AuthorizeView>
+
+            <AuthorizeView>
+                <Authorized>
+                    <NavLink href="/Account/Manage" class="nav-link">
+                        Account
+                    </NavLink>
+                </Authorized>
+                <NotAuthorized>
+                    <NavLink href="/Account/Login" class="nav-link">
+                        Login
+                    </NavLink>
+                </NotAuthorized>
+            </AuthorizeView>
+        </nav>
+    </header>
+
+    <main class="content">
+        @Body
+    </main>
+
+</div>
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">✕</a>
+</div>

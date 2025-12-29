@@ -1,0 +1,457 @@
+﻿@page "/admin/parts/{PartId:int}/edit"
+
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+
+@attribute [Authorize(Roles = "Admin")]
+
+@inject ResoluteAutoWorks.Data.AppDbContext Db
+@inject NavigationManager Nav
+@inject IWebHostEnvironment Env
+
+<h3>Edit Part</h3>
+
+@if (isLoading)
+    {
+    <p>Loading...</p>
+    }
+else if (!string.IsNullOrWhiteSpace(loadError))
+    {
+    <div class="alert alert-danger">@loadError</div>
+    <a class="btn btn-secondary" href="/admin/parts">Back</a>
+    }
+else if (part == null)
+    {
+    <div class="alert alert-warning">Part not found.</div>
+    <a class="btn btn-secondary" href="/admin/parts">Back</a>
+    }
+else
+    {
+    @if (!string.IsNullOrWhiteSpace(error))
+        {
+        <div class="alert alert-danger">@error</div>
+        }
+
+    <EditForm EditContext="@editContext" OnSubmit="HandleSubmit" FormName="PartEditForm">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <InputText class="form-control" @bind-Value="part.Name" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <InputTextArea class="form-control" @bind-Value="part.Description" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <InputText class="form-control" @bind-Value="part.Category" />
+        </div>
+
+        <hr />
+        <h5>Fitment (optional)</h5>
+
+        <div class="row g-2">
+            <div class="col-md-3">
+                <label class="form-label">Fit Year Start</label>
+                <InputNumber class="form-control" @bind-Value="part.FitYearStart" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Fit Year End</label>
+                <InputNumber class="form-control" @bind-Value="part.FitYearEnd" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Fit Make</label>
+                <InputText class="form-control" @bind-Value="part.FitMake" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Fit Model</label>
+                <InputText class="form-control" @bind-Value="part.FitModel" />
+            </div>
+        </div>
+
+        <hr />
+        <h5>Selling / Inventory</h5>
+
+        <div class="row g-2">
+            <div class="col-md-3">
+                <label class="form-label">Price</label>
+                <InputNumber class="form-control" @bind-Value="part.Price" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Quantity</label>
+                <InputNumber class="form-control" @bind-Value="part.Quantity" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">SKU</label>
+                <InputText class="form-control" @bind-Value="part.Sku" />
+            </div>
+
+            <div class="col-md-3 d-flex align-items-end">
+                <div class="form-check">
+                    <InputCheckbox class="form-check-input" @bind-Value="part.IsUsed" />
+                    <label class="form-check-label">Used</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-check mt-3">
+            <InputCheckbox class="form-check-input" @bind-Value="part.IsActive" />
+            <label class="form-check-label">Active</label>
+        </div>
+
+        <hr />
+        <h4>Photos</h4>
+
+        @if (!string.IsNullOrWhiteSpace(photoError))
+            {
+            <div class="alert alert-danger">@photoError</div>
+            }
+
+        <div class="mb-3">
+            <InputFile OnChange="HandlePhotoSelected" accept="image/*" />
+            @if (isUploadingPhoto)
+                {
+                <div class="text-muted mt-1">Uploading...</div>
+                }
+        </div>
+
+        @if (photos == null)
+            {
+            <p>Loading photos...</p>
+            }
+        else if (photos.Count == 0)
+            {
+            <p>No photos yet.</p>
+            }
+        else
+            {
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var p in photos)
+                    {
+                    <div style="width: 220px;">
+                        <img src="/@p.RelativePath"
+                             style="width: 220px; height: 140px; object-fit: cover; border-radius: 6px;" />
+
+                        <div class="mt-2">
+                            <label class="form-label">Caption</label>
+                            <InputText class="form-control form-control-sm" @bind-Value="p.Caption" />
+                        </div>
+
+                        <div class="d-flex gap-2 mt-2">
+                            <button class="btn btn-sm btn-outline-primary"
+                                    type="button"
+                                    disabled="@isSavingCaptions"
+                                    @onclick="SaveCaptionsAsync">
+                                Save captions
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger ms-auto"
+                                    type="button"
+                                    disabled="@isDeletingPhoto"
+                                    @onclick="() => AskDeletePhoto(p.PartPhotoId)">
+                                Delete
+                            </button>
+                        </div>
+
+                        @if (photoDeleteId == p.PartPhotoId)
+                            {
+                            <div class="alert alert-warning mt-2 p-2">
+                                <div class="mb-2">Delete this photo?</div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-danger"
+                                            type="button"
+                                            disabled="@isDeletingPhoto"
+                                            @onclick="ConfirmDeletePhotoAsync">
+                                        Yes
+                                    </button>
+                                    <button class="btn btn-sm btn-secondary"
+                                            type="button"
+                                            disabled="@isDeletingPhoto"
+                                            @onclick="CancelDeletePhoto">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                            }
+                    </div>
+                    }
+            </div>
+            }
+
+        <div class="d-flex gap-2 mt-4">
+            <button class="btn btn-success" type="submit" disabled="@isSaving">Save</button>
+            <a class="btn btn-secondary" href="/admin/parts">Back</a>
+
+            <button class="btn btn-danger ms-auto"
+                    type="button"
+                    @onclick="BeginDelete"
+                    disabled="@isDeleting">
+                Delete Part
+            </button>
+        </div>
+
+        @if (showDeleteConfirm)
+            {
+            <div class="alert alert-warning mt-3">
+                <p class="mb-2">
+                    Are you sure you want to delete this part?
+                    <strong>@part.Name</strong>
+                </p>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-danger" type="button" @onclick="ConfirmDelete" disabled="@isDeleting">
+                        Yes, delete
+                    </button>
+                    <button class="btn btn-secondary" type="button" @onclick="CancelDelete" disabled="@isDeleting">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+            }
+    </EditForm>
+    }
+
+@code {
+    [Parameter] public int PartId { get; set; }
+
+    private ResoluteAutoWorks.Models.Part? part;
+    private EditContext? editContext;
+
+    private bool isLoading = true;
+    private bool isSaving = false;
+    private bool isDeleting = false;
+    private bool showDeleteConfirm = false;
+
+    private string? error;
+    private string? loadError;
+
+    private List<ResoluteAutoWorks.Models.PartPhoto>? photos;
+    private string? photoError;
+    private bool isUploadingPhoto = false;
+    private bool isDeletingPhoto = false;
+    private bool isSavingCaptions = false;
+    private int? photoDeleteId;
+
+    protected override async Task OnInitializedAsync()
+        {
+        try
+            {
+            part = await Db.Parts.FirstOrDefaultAsync(x => x.PartId == PartId);
+
+            if (part != null)
+                {
+                editContext = new EditContext(part);
+                await LoadPhotosAsync();
+                }
+            }
+        catch (Exception ex)
+            {
+            loadError = ex.Message;
+            }
+        finally
+            {
+            isLoading = false;
+            }
+        }
+
+    private async Task LoadPhotosAsync()
+        {
+        if (part == null) return;
+
+        photos = await Db.PartPhotos
+            .Where(p => p.PartId == part.PartId)
+            .OrderBy(p => p.SortOrder)
+            .ThenByDescending(p => p.UploadedUtc)
+            .ToListAsync();
+        }
+
+    private async Task HandleSubmit()
+        {
+        if (editContext == null || part == null) return;
+
+        error = null;
+
+        if (!editContext.Validate())
+            return;
+
+        await SaveAsync();
+        }
+
+    private async Task SaveAsync()
+        {
+        if (part == null || isSaving) return;
+        isSaving = true;
+
+        try
+            {
+            part.Name = part.Name.Trim();
+            part.Description = part.Description?.Trim();
+            part.Category = part.Category.Trim();
+            part.FitMake = part.FitMake?.Trim();
+            part.FitModel = part.FitModel?.Trim();
+            part.Sku = part.Sku?.Trim();
+
+            if (part.FitYearStart.HasValue && part.FitYearEnd.HasValue &&
+                part.FitYearStart > part.FitYearEnd)
+                {
+                (part.FitYearStart, part.FitYearEnd) = (part.FitYearEnd, part.FitYearStart);
+                }
+
+            await Db.SaveChangesAsync();
+            Nav.NavigateTo("/admin/parts");
+            }
+        catch (Exception ex)
+            {
+            error = ex.Message;
+            }
+        finally
+            {
+            isSaving = false;
+            }
+        }
+
+    private async Task HandlePhotoSelected(InputFileChangeEventArgs e)
+        {
+        if (part == null || isUploadingPhoto) return;
+
+        photoError = null;
+
+        try
+            {
+            isUploadingPhoto = true;
+
+            var file = e.File;
+            if (file == null) return;
+
+            if (file.Size > 5 * 1024 * 1024)
+                {
+                photoError = "File too large (5MB max).";
+                return;
+                }
+
+            var folderRelative = Path.Combine("uploads", "parts", part.PartId.ToString());
+            var folderAbsolute = Path.Combine(Env.WebRootPath, folderRelative);
+            Directory.CreateDirectory(folderAbsolute);
+
+            var fileName = $"{Guid.NewGuid():N}.jpg";
+            var absolutePath = Path.Combine(folderAbsolute, fileName);
+
+            await using var stream = file.OpenReadStream(10 * 1024 * 1024);
+            using var image = await SixLabors.ImageSharp.Image.LoadAsync(stream);
+
+            if (image.Width > 1600 || image.Height > 1600)
+                {
+                image.Mutate(x => x.Resize(new ResizeOptions
+                        {
+                        Mode = ResizeMode.Max,
+                        Size = new Size(1600, 1600)
+                        }));
+                }
+
+            await image.SaveAsJpegAsync(absolutePath, new SixLabors.ImageSharp.Formats.Jpeg.JpegEncoder
+                    {
+                    Quality = 80
+                    });
+
+            Db.PartPhotos.Add(new ResoluteAutoWorks.Models.PartPhoto
+                    {
+                    PartId = part.PartId,
+                    RelativePath = $"{folderRelative.Replace("\\", "/")}/{fileName}",
+                    FileName = file.Name
+                    });
+
+            await Db.SaveChangesAsync();
+            await LoadPhotosAsync();
+            }
+        catch (Exception ex)
+            {
+            photoError = ex.Message;
+            }
+        finally
+            {
+            isUploadingPhoto = false;
+            }
+        }
+
+    private async Task SaveCaptionsAsync()
+        {
+        if (photos == null || isSavingCaptions) return;
+
+        try
+            {
+            isSavingCaptions = true;
+            foreach (var p in photos)
+                p.Caption = p.Caption?.Trim();
+
+            await Db.SaveChangesAsync();
+            }
+        finally
+            {
+            isSavingCaptions = false;
+            }
+        }
+
+    private void AskDeletePhoto(int id)
+        {
+        photoDeleteId = id;
+        }
+
+    private void CancelDeletePhoto()
+        {
+        photoDeleteId = null;
+        }
+
+    private async Task ConfirmDeletePhotoAsync()
+        {
+        if (photoDeleteId == null || part == null) return;
+
+        var photo = await Db.PartPhotos.FirstOrDefaultAsync(p =>
+            p.PartPhotoId == photoDeleteId && p.PartId == part.PartId);
+
+        if (photo == null) return;
+
+        var absolutePath = Path.Combine(
+            Env.WebRootPath,
+            photo.RelativePath.Replace("/", Path.DirectorySeparatorChar.ToString())
+        );
+
+        if (File.Exists(absolutePath))
+            File.Delete(absolutePath);
+
+        Db.PartPhotos.Remove(photo);
+        await Db.SaveChangesAsync();
+
+        photoDeleteId = null;
+        await LoadPhotosAsync();
+        }
+
+    private void BeginDelete()
+        {
+        showDeleteConfirm = true;
+        }
+
+    private void CancelDelete()
+        {
+        showDeleteConfirm = false;
+        }
+
+    private async Task ConfirmDelete()
+        {
+        if (part == null || isDeleting) return;
+
+        isDeleting = true;
+
+        Db.Parts.Remove(part);
+        await Db.SaveChangesAsync();
+
+        Nav.NavigateTo("/admin/parts");
+        }
+}

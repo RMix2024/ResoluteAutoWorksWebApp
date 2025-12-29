@@ -1,0 +1,906 @@
+﻿@page "/admin/vehicles/{VehicleId:int}/edit"
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+
+@* Restrict page access to Admins *@
+@attribute [Authorize(Roles = "Admin")]
+
+@* Server-side interactive rendering *@
+@rendermode InteractiveServer
+
+@* EF Core DbContext for Vehicles and VehiclePhotos *@
+@inject ResoluteAutoWorks.Data.AppDbContext Db
+
+@* Navigation for redirects *@
+@inject NavigationManager Nav
+
+@* Needed for file system paths under wwwroot when uploading/deleting photos *@
+@inject IWebHostEnvironment Env
+
+<h3>Edit Vehicle</h3>
+
+@* Loading/Not found/Error states before showing the form *@
+@if (isLoading)
+    {
+    <p>Loading...</p>
+    }
+else if (!string.IsNullOrWhiteSpace(loadError))
+    {
+    <div class="alert alert-danger">@loadError</div>
+    <a class="btn btn-secondary" href="/admin/vehicles">Back</a>
+    }
+else if (vehicle == null)
+    {
+    <div class="alert alert-warning">Vehicle not found.</div>
+    <a class="btn btn-secondary" href="/admin/vehicles">Back</a>
+    }
+else
+    {
+    @* General save/delete error message *@
+    @if (!string.IsNullOrWhiteSpace(error))
+        {
+        <div class="alert alert-danger">@error</div>
+        }
+
+    @* EditForm uses EditContext so we can manually Validate() before SaveAsync *@
+    <EditForm EditContext="@editContext" OnSubmit="HandleSubmit" FormName="VehicleEditForm">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+            <label class="form-label">VIN</label>
+            <InputText class="form-control" @bind-Value="vehicle.Vin" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Year</label>
+            <InputNumber class="form-control" @bind-Value="vehicle.Year" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Make</label>
+
+            @* Make dropdown driven by makeOptions + selectedMake state *@
+            <select class="form-select" value="@selectedMake" @onchange="OnMakeChanged">
+                <option value="">Select Make</option>
+                @foreach (var m in makeOptions)
+                    {
+                    <option value="@m">@m</option>
+                    }
+                <option value="__other__">Other</option>
+            </select>
+
+            @* If user picked Other, show a free-text Make field *@
+            @if (useCustomMake)
+                {
+                <InputText class="form-control mt-2" @bind-Value="vehicle.Make" placeholder="Enter new make" />
+                }
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Model</label>
+
+            @* Model dropdown disabled unless a known Make is selected *@
+            <select class="form-select" value="@selectedModel" @onchange="OnModelChanged" disabled="@(!CanPickModel)">
+                <option value="">Select Model</option>
+                @foreach (var m in modelOptions)
+                    {
+                    <option value="@m">@m</option>
+                    }
+                <option value="__other__">Other</option>
+            </select>
+
+            @* If user picked Other, show a free-text Model field *@
+            @if (useCustomModel)
+                {
+                <InputText class="form-control mt-2" @bind-Value="vehicle.Model" placeholder="Enter new model" />
+                }
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Trim</label>
+
+            @* Trim dropdown disabled unless a known Make+Model is selected *@
+            <select class="form-select" value="@selectedTrim" @onchange="OnTrimChanged" disabled="@(!CanPickTrim)">
+                <option value="">Select Trim</option>
+                @foreach (var t in trimOptions)
+                    {
+                    <option value="@t">@t</option>
+                    }
+                <option value="__other__">Other</option>
+            </select>
+
+            @* If user picked Other, show a free-text Trim field *@
+            @if (useCustomTrim)
+                {
+                <InputText class="form-control mt-2" @bind-Value="vehicle.Trim" placeholder="Enter new trim" />
+                }
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mileage</label>
+            <InputNumber class="form-control" @bind-Value="vehicle.Mileage" />
+        </div>
+
+        <div class="form-check mb-3">
+            <InputCheckbox class="form-check-input" @bind-Value="vehicle.IsForSale" />
+            <label class="form-check-label">List for sale</label>
+        </div>
+
+        @* AskingPrice only applies if IsForSale is checked *@
+        @if (vehicle.IsForSale)
+            {
+            <div class="mb-3">
+                <label class="form-label">Asking Price</label>
+                <InputNumber class="form-control" @bind-Value="vehicle.AskingPrice" />
+            </div>
+            }
+
+        <div class="mb-3">
+            <label class="form-label">Notes</label>
+            <InputTextArea class="form-control" @bind-Value="vehicle.Notes" />
+        </div>
+
+        <hr />
+        <h4>Photos</h4>
+
+        @* Photo-specific errors (upload/delete/caption save) *@
+        @if (!string.IsNullOrWhiteSpace(photoError))
+            {
+            <div class="alert alert-danger">@photoError</div>
+            }
+
+        <div class="mb-3">
+            @* InputFile lets user pick an image and triggers HandlePhotoSelected *@
+            <InputFile OnChange="HandlePhotoSelected" accept="image/*" />
+
+            @* Small status indicator during upload *@
+            @if (isUploadingPhoto)
+                {
+                <div class="text-muted mt-1">Uploading...</div>
+                }
+        </div>
+
+        @* Photo gallery states: loading, empty, or list *@
+        @if (photos == null)
+            {
+            <p>Loading photos...</p>
+            }
+        else if (photos.Count == 0)
+            {
+            <p>No photos yet.</p>
+            }
+        else
+            {
+            <div class="d-flex flex-wrap gap-3">
+                @foreach (var p in photos)
+                    {
+                    <div style="width: 220px;">
+                        @* Uses relative path under wwwroot to render the image *@
+                        <img src="/@p.RelativePath"
+                             style="width: 220px; height: 140px; object-fit: cover; border-radius: 6px;" />
+
+                        <div class="mt-2">
+                            <label class="form-label">Caption</label>
+                            @* Caption is edited inline; SaveCaptionsAsync persists changes *@
+                            <InputText class="form-control form-control-sm" @bind-Value="p.Caption" />
+                        </div>
+
+                        <div class="d-flex gap-2 mt-2">
+                            @* Saves captions for all photos (not just this one) *@
+                            <button class="btn btn-sm btn-outline-primary"
+                                    type="button"
+                                    disabled="@isSavingCaptions"
+                                    @onclick="SaveCaptionsAsync">
+                                Save captions
+                            </button>
+
+                            @* Initiates delete confirmation for this photo *@
+                            <button class="btn btn-sm btn-outline-danger ms-auto"
+                                    type="button"
+                                    disabled="@isDeletingPhoto"
+                                    @onclick="() => AskDeletePhoto(p.VehiclePhotoId)">
+                                Delete
+                            </button>
+                        </div>
+
+                        @* Only show the confirm UI for the photo currently being deleted *@
+                        @if (photoDeleteId == p.VehiclePhotoId)
+                            {
+                            <div class="alert alert-warning mt-2 p-2">
+                                <div class="mb-2">Delete this photo?</div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-danger"
+                                            type="button"
+                                            disabled="@isDeletingPhoto"
+                                            @onclick="ConfirmDeletePhotoAsync">
+                                        Yes
+                                    </button>
+                                    <button class="btn btn-sm btn-secondary"
+                                            type="button"
+                                            disabled="@isDeletingPhoto"
+                                            @onclick="CancelDeletePhoto">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                            }
+                    </div>
+                    }
+            </div>
+            }
+
+        <div class="d-flex gap-2 mt-4">
+            @* Main vehicle save button for the EditForm *@
+            <button class="btn btn-success" type="submit" disabled="@isSaving">Save</button>
+
+            <a class="btn btn-secondary" href="/admin/vehicles">Back</a>
+
+            @* Debug info (remove for production) *@
+            <p class="text-muted">
+                DEBUG isSaving=@isSaving | isDeleting=@isDeleting | showDeleteConfirm=@showDeleteConfirm
+            </p>
+
+            @* Vehicle delete button triggers "Are you sure" UI *@
+            <button class="btn btn-danger"
+                    type="button"
+                    @onclick="BeginDelete"
+                    disabled="@isDeleting">
+                Delete
+            </button>
+        </div>
+
+        @* Vehicle delete confirmation block *@
+        @if (showDeleteConfirm)
+            {
+            <div class="alert alert-warning mt-3">
+                <p class="mb-2">
+                    Are you sure you want to delete this vehicle?
+                    <strong>@vehicle.Year @vehicle.Make @vehicle.Model</strong>
+                    (VIN: <strong>@vehicle.Vin</strong>)
+                </p>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-danger" type="button" @onclick="ConfirmDelete" disabled="@isDeleting">
+                        Yes, delete
+                    </button>
+                    <button class="btn btn-secondary" type="button" @onclick="CancelDelete" disabled="@isDeleting">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+            }
+    </EditForm>
+    }
+
+@code {
+    // Route parameter from /admin/vehicles/{VehicleId:int}/edit
+    [Parameter] public int VehicleId { get; set; }
+
+    // Make/Model/Trim dropdown options loaded from the DB
+    private List<string> makeOptions = new();
+    private List<string> modelOptions = new();
+    private List<string> trimOptions = new();
+
+    // Current UI selections for dropdowns
+    private string selectedMake = "";
+    private string selectedModel = "";
+    private string selectedTrim = "";
+
+    // Whether each field is being typed manually (selected "Other")
+    private bool useCustomMake = false;
+    private bool useCustomModel = false;
+    private bool useCustomTrim = false;
+
+    // Enable/disable rules for the dependent dropdowns
+    private bool CanPickModel =>
+        !useCustomMake &&
+        !string.IsNullOrWhiteSpace(selectedMake) &&
+        selectedMake != "__other__";
+
+    private bool CanPickTrim =>
+        !useCustomMake &&
+        !useCustomModel &&
+        !string.IsNullOrWhiteSpace(selectedMake) && selectedMake != "__other__" &&
+        !string.IsNullOrWhiteSpace(selectedModel) && selectedModel != "__other__";
+
+    // Vehicle being edited, and its form edit context
+    private ResoluteAutoWorks.Models.Vehicle? vehicle;
+    private EditContext? editContext;
+
+    // Page/form state flags
+    private bool isLoading = true;
+    private bool isSaving = false;
+    private bool isDeleting = false;
+
+    // UI flag for showing the "confirm delete vehicle" block
+    private bool showDeleteConfirm = false;
+
+    // Error messages
+    private string? error;
+    private string? loadError;
+
+    // Photos state
+    private List<ResoluteAutoWorks.Models.VehiclePhoto>? photos;
+
+    // Photo-specific error message
+    private string? photoError;
+
+    // Photo action flags
+    private bool isUploadingPhoto = false;
+    private bool isDeletingPhoto = false;
+    private bool isSavingCaptions = false;
+
+    // If set, the UI will show delete confirmation for that photo id
+    private int? photoDeleteId = null;
+
+    protected override async Task OnInitializedAsync()
+        {
+        try
+            {
+            // Load the vehicle by id (tracked entity by default)
+            vehicle = await Db.Vehicles.FirstOrDefaultAsync(v => v.VehicleId == VehicleId);
+
+            if (vehicle != null)
+                {
+                // Hook EditContext to the loaded vehicle for validation
+                editContext = new EditContext(vehicle);
+
+                // Populate dropdown options and align dropdown state to current vehicle values
+                await LoadMakeOptionsAsync();
+                await SyncDropdownsFromVehicleAsync();
+
+                // Load associated photos for this vehicle
+                await LoadPhotosAsync();
+                }
+            }
+        catch (Exception ex)
+            {
+            // If anything fails during load, show it at the top of the page
+            loadError = ex.Message;
+            }
+        finally
+            {
+            isLoading = false;
+            }
+        }
+
+    private async Task LoadPhotosAsync()
+        {
+        if (vehicle == null) return;
+
+        // Load photos in a stable order (SortOrder first, newest uploads last/first based on ThenByDescending)
+        photos = await Db.VehiclePhotos
+            .Where(p => p.VehicleId == vehicle.VehicleId)
+            .OrderBy(p => p.SortOrder)
+            .ThenByDescending(p => p.UploadedUtc)
+            .ToListAsync();
+        }
+
+    private async Task HandleSubmit()
+        {
+        // Guard against nulls on weird edge cases
+        if (editContext == null || vehicle == null) return;
+
+        error = null;
+
+        // Manual validation triggers DataAnnotations rules
+        var isValid = editContext.Validate();
+        if (!isValid)
+            {
+            // ValidationSummary will render errors
+            return;
+            }
+
+        await SaveAsync();
+        }
+
+    private async Task SaveAsync()
+        {
+        if (vehicle == null) return;
+        if (isSaving) return;
+
+        isSaving = true;
+
+        try
+            {
+            // Normalize strings
+            vehicle.Vin = (vehicle.Vin ?? string.Empty).Trim();
+            vehicle.Make = vehicle.Make?.Trim();
+            vehicle.Model = vehicle.Model?.Trim();
+            vehicle.Trim = vehicle.Trim?.Trim();
+            vehicle.Notes = vehicle.Notes?.Trim();
+
+            // If not for sale, clear asking price to keep data consistent
+            if (!vehicle.IsForSale)
+                {
+                vehicle.AskingPrice = null;
+                }
+
+            // Save changes for the tracked Vehicle entity
+            await Db.SaveChangesAsync();
+
+            // Return to list view after successful save
+            Nav.NavigateTo("/admin/vehicles");
+            }
+        catch (DbUpdateConcurrencyException)
+            {
+            // Concurrency handling: another user/process updated the same row
+            error = "This record was changed by someone else. Reload and try again.";
+            }
+        catch (Exception ex)
+            {
+            error = ex.Message;
+            }
+        finally
+            {
+            isSaving = false;
+            }
+        }
+
+    private async Task HandlePhotoSelected(InputFileChangeEventArgs e)
+        {
+        if (vehicle == null) return;
+        if (isUploadingPhoto) return;
+
+        photoError = null;
+
+        try
+            {
+            isUploadingPhoto = true;
+
+            var file = e.File;
+            if (file == null) return;
+
+            // Hard cap for accepted input size
+            var maxBytes = 5 * 1024 * 1024; // 5MB
+            if (file.Size > maxBytes)
+                {
+                photoError = "File is too large. Max size is 5MB.";
+                return;
+                }
+
+            // Verify content type looks like an image
+            var contentType = (file.ContentType ?? string.Empty).ToLowerInvariant();
+            if (!contentType.StartsWith("image/"))
+                {
+                photoError = "Only image files are allowed.";
+                return;
+                }
+
+            // Build folder under wwwroot/uploads/vehicles/{VehicleId}
+            var folderRelative = Path.Combine("uploads", "vehicles", vehicle.VehicleId.ToString());
+            var folderAbsolute = Path.Combine(Env.WebRootPath, folderRelative);
+            Directory.CreateDirectory(folderAbsolute);
+
+            // Attempt to use original extension, default to jpg if none
+            var ext = Path.GetExtension(file.Name);
+            if (string.IsNullOrWhiteSpace(ext)) ext = ".jpg";
+
+            // Generate a unique server filename
+            var safeFileName = $"{Guid.NewGuid():N}{ext}";
+            var absolutePath = Path.Combine(folderAbsolute, safeFileName);
+
+            // NOTE: Old direct copy-to-file code is commented out.
+            // You replaced it with ImageSharp load/resize/re-encode below.
+
+            var maxIncomingBytes = 10 * 1024 * 1024; // allow big uploads, we resize anyway
+
+            // Read the upload stream, load it into ImageSharp, optionally resize, then save as jpeg
+            await using (var input = file.OpenReadStream(maxIncomingBytes))
+                {
+                using var image = await SixLabors.ImageSharp.Image.LoadAsync(input);
+
+                const int maxSide = 1600;
+
+                // Resize proportionally if either dimension exceeds maxSide
+                if (image.Width > maxSide || image.Height > maxSide)
+                    {
+                    if (image.Width >= image.Height)
+                        {
+                        var newHeight = (int)(image.Height * (maxSide / (double)image.Width));
+                        image.Mutate(x => x.Resize(maxSide, newHeight));
+                        }
+                    else
+                        {
+                        var newWidth = (int)(image.Width * (maxSide / (double)image.Height));
+                        image.Mutate(x => x.Resize(newWidth, maxSide));
+                        }
+                    }
+
+                // Force jpeg output regardless of original type
+                ext = ".jpg";
+                safeFileName = $"{Guid.NewGuid():N}{ext}";
+                absolutePath = Path.Combine(folderAbsolute, safeFileName);
+
+                // Save as JPEG with quality setting
+                await image.SaveAsJpegAsync(
+                    absolutePath,
+                    new SixLabors.ImageSharp.Formats.Jpeg.JpegEncoder
+                            {
+                            Quality = 80
+                            }
+                );
+                }
+
+            // Convert to web-friendly relative path with forward slashes
+            var relativeForWeb = $"{folderRelative.Replace("\\", "/")}/{safeFileName}";
+
+            // Insert photo metadata record
+            Db.VehiclePhotos.Add(new ResoluteAutoWorks.Models.VehiclePhoto
+                    {
+                    VehicleId = vehicle.VehicleId,
+                    FileName = file.Name,            // original client filename
+                    RelativePath = relativeForWeb,    // server relative path under wwwroot
+                    UploadedUtc = DateTime.UtcNow
+                    });
+
+            await Db.SaveChangesAsync();
+
+            // Refresh gallery
+            await LoadPhotosAsync();
+            }
+        catch (Exception ex)
+            {
+            photoError = ex.Message;
+            }
+        finally
+            {
+            isUploadingPhoto = false;
+            }
+        }
+
+    private async Task SaveCaptionsAsync()
+        {
+        if (vehicle == null) return;
+        if (photos == null) return;
+        if (isSavingCaptions) return;
+
+        photoError = null;
+
+        try
+            {
+            isSavingCaptions = true;
+
+            // Trim captions in-memory, then SaveChanges persists them
+            foreach (var p in photos)
+                {
+                p.Caption = p.Caption?.Trim();
+                }
+
+            await Db.SaveChangesAsync();
+            }
+        catch (Exception ex)
+            {
+            photoError = ex.Message;
+            }
+        finally
+            {
+            isSavingCaptions = false;
+            }
+        }
+
+    private void AskDeletePhoto(int vehiclePhotoId)
+        {
+        // Set which photo should show the confirmation prompt
+        photoDeleteId = vehiclePhotoId;
+        photoError = null;
+        }
+
+    private void CancelDeletePhoto()
+        {
+        // Hide photo delete confirmation
+        photoDeleteId = null;
+        }
+
+    private async Task ConfirmDeletePhotoAsync()
+        {
+        if (vehicle == null) return;
+        if (photoDeleteId == null) return;
+        if (isDeletingPhoto) return;
+
+        photoError = null;
+
+        try
+            {
+            isDeletingPhoto = true;
+
+            // Load photo record for this vehicle (extra safety: ensure VehicleId matches)
+            var photo = await Db.VehiclePhotos.FirstOrDefaultAsync(p =>
+                p.VehiclePhotoId == photoDeleteId.Value &&
+                p.VehicleId == vehicle.VehicleId);
+
+            if (photo == null)
+                {
+                photoError = "Photo not found.";
+                return;
+                }
+
+            // Build absolute file path in wwwroot and delete file if present
+            var absolutePath = Path.Combine(
+                Env.WebRootPath,
+                photo.RelativePath.Replace("/", Path.DirectorySeparatorChar.ToString())
+            );
+
+            if (File.Exists(absolutePath))
+                {
+                File.Delete(absolutePath);
+                }
+
+            // Remove DB record
+            Db.VehiclePhotos.Remove(photo);
+            await Db.SaveChangesAsync();
+
+            // Reset UI state and refresh list
+            photoDeleteId = null;
+            await LoadPhotosAsync();
+            }
+        catch (Exception ex)
+            {
+            photoError = ex.Message;
+            }
+        finally
+            {
+            isDeletingPhoto = false;
+            }
+        }
+
+    private void BeginDelete()
+        {
+        // Show vehicle delete confirmation block
+        showDeleteConfirm = true;
+        error = null;
+        }
+
+    private void CancelDelete()
+        {
+        // Hide vehicle delete confirmation block
+        showDeleteConfirm = false;
+        }
+
+    private async Task ConfirmDelete()
+        {
+        if (vehicle == null) return;
+        if (isDeleting) return;
+
+        isDeleting = true;
+        error = null;
+
+        try
+            {
+            // Delete the Vehicle record (note: does not automatically delete photo files)
+            Db.Vehicles.Remove(vehicle);
+            await Db.SaveChangesAsync();
+
+            // Back to list after delete
+            Nav.NavigateTo("/admin/vehicles");
+            }
+        catch (Exception ex)
+            {
+            error = ex.Message;
+            }
+        finally
+            {
+            isDeleting = false;
+            showDeleteConfirm = false;
+            }
+        }
+
+    private async Task LoadMakeOptionsAsync()
+        {
+        // Pull distinct non-empty makes for dropdown
+        makeOptions = await Db.Vehicles
+            .Where(v => v.Make != null && v.Make != "")
+            .Select(v => v.Make!)
+            .Distinct()
+            .OrderBy(x => x)
+            .ToListAsync();
+
+        // Clear dependent options until we re-sync / reload
+        modelOptions = new();
+        trimOptions = new();
+        }
+
+    private async Task SyncDropdownsFromVehicleAsync()
+        {
+        if (vehicle == null) return;
+
+        // Snapshot current vehicle values
+        var make = (vehicle.Make ?? "").Trim();
+        var model = (vehicle.Model ?? "").Trim();
+        var trim = (vehicle.Trim ?? "").Trim();
+
+        // Make: if it's one of the known makes, select it; otherwise go to Other
+        if (!string.IsNullOrWhiteSpace(make) && makeOptions.Contains(make))
+            {
+            selectedMake = make;
+            useCustomMake = false;
+            }
+        else
+            {
+            selectedMake = "__other__";
+            useCustomMake = true;
+            }
+
+        // Load models only when using a known make
+        modelOptions = new();
+        if (!useCustomMake && !string.IsNullOrWhiteSpace(selectedMake))
+            {
+            modelOptions = await Db.Vehicles
+                .Where(v => v.Make == selectedMake && v.Model != null && v.Model != "")
+                .Select(v => v.Model!)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToListAsync();
+            }
+
+        // Model: if it's in the loaded model options, select it; otherwise go to Other
+        if (!string.IsNullOrWhiteSpace(model) && modelOptions.Contains(model))
+            {
+            selectedModel = model;
+            useCustomModel = false;
+            }
+        else
+            {
+            selectedModel = "__other__";
+            useCustomModel = true;
+            }
+
+        // Load trims only when using a known make+model
+        trimOptions = new();
+        if (!useCustomMake && !useCustomModel &&
+            !string.IsNullOrWhiteSpace(selectedMake) &&
+            !string.IsNullOrWhiteSpace(selectedModel) &&
+            selectedMake != "__other__" &&
+            selectedModel != "__other__")
+            {
+            trimOptions = await Db.Vehicles
+                .Where(v => v.Make == selectedMake && v.Model == selectedModel && v.Trim != null && v.Trim != "")
+                .Select(v => v.Trim!)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToListAsync();
+            }
+
+        // Trim: if it's in loaded trim options, select it; otherwise go to Other
+        if (!string.IsNullOrWhiteSpace(trim) && trimOptions.Contains(trim))
+            {
+            selectedTrim = trim;
+            useCustomTrim = false;
+            }
+        else
+            {
+            selectedTrim = "__other__";
+            useCustomTrim = true;
+            }
+
+        // Ensure the underlying model fields are trimmed and preserved
+        // (Important when you switched dropdown to Other but still need the existing string values)
+        vehicle.Make = make;
+        vehicle.Model = model;
+        vehicle.Trim = trim;
+        }
+
+    private async Task OnMakeChanged(ChangeEventArgs e)
+        {
+        if (vehicle == null) return;
+
+        var value = e.Value?.ToString() ?? "";
+
+        // Switch Make to Other or set it to a known value
+        if (value == "__other__")
+            {
+            selectedMake = "__other__";
+            useCustomMake = true;
+
+            // Keep whatever was already typed, just trim it
+            vehicle.Make = (vehicle.Make ?? "").Trim();
+            }
+        else
+            {
+            selectedMake = value;
+            useCustomMake = false;
+            vehicle.Make = value;
+            }
+
+        // Reset model/trim whenever make changes
+        selectedModel = "";
+        selectedTrim = "";
+        useCustomModel = false;
+        useCustomTrim = false;
+        vehicle.Model = "";
+        vehicle.Trim = "";
+
+        // Clear dependent lists
+        modelOptions = new();
+        trimOptions = new();
+
+        // Load models for the selected make (if it's a known make)
+        if (!useCustomMake && !string.IsNullOrWhiteSpace(selectedMake))
+            {
+            modelOptions = await Db.Vehicles
+                .Where(v => v.Make == selectedMake && v.Model != null && v.Model != "")
+                .Select(v => v.Model!)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToListAsync();
+            }
+
+        // NOTE: These two lines force the UI into custom Model input after ANY make change.
+        // That means even if the make is known and models exist, the dropdown is effectively bypassed.
+        // If that is not intended, remove these:
+        selectedModel = "__other__";
+        useCustomModel = true;
+        }
+
+    private async Task OnModelChanged(ChangeEventArgs e)
+        {
+        if (vehicle == null) return;
+
+        var value = e.Value?.ToString() ?? "";
+
+        // Switch Model to Other or set it to a known value
+        if (value == "__other__")
+            {
+            selectedModel = "__other__";
+            useCustomModel = true;
+
+            // Keep whatever was already typed, just trim it
+            vehicle.Model = (vehicle.Model ?? "").Trim();
+            }
+        else
+            {
+            selectedModel = value;
+            useCustomModel = false;
+            vehicle.Model = value;
+            }
+
+        // Reset trim whenever model changes
+        selectedTrim = "";
+        useCustomTrim = false;
+        vehicle.Trim = "";
+
+        // Clear trims until loaded
+        trimOptions = new();
+
+        // Load trims for the selected make+model (if both are known)
+        if (!useCustomMake && !useCustomModel &&
+            !string.IsNullOrWhiteSpace(selectedMake) &&
+            !string.IsNullOrWhiteSpace(selectedModel) &&
+            selectedMake != "__other__" &&
+            selectedModel != "__other__")
+            {
+            trimOptions = await Db.Vehicles
+                .Where(v => v.Make == selectedMake && v.Model == selectedModel && v.Trim != null && v.Trim != "")
+                .Select(v => v.Trim!)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToListAsync();
+            }
+
+        // NOTE: These lines force the UI into custom Trim input after ANY model change.
+        // If you want the trim dropdown to be used normally, remove these:
+        selectedTrim = "__other__";
+        useCustomTrim = true;
+        }
+
+    private void OnTrimChanged(ChangeEventArgs e)
+        {
+        if (vehicle == null) return;
+
+        var value = e.Value?.ToString() ?? "";
+
+        // Switch Trim to Other or set it to a known value
+        if (value == "__other__")
+            {
+            selectedTrim = "__other__";
+            useCustomTrim = true;
+            vehicle.Trim = (vehicle.Trim ?? "").Trim();
+            }
+        else
+            {
+            selectedTrim = value;
+            useCustomTrim = false;
+            vehicle.Trim = value;
+            }
+        }
+}
